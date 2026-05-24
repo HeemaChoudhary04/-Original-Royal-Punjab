@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Punjab | Scenic Tourism</title>
+    <meta name="description" content="Discover majestic and historic tourist attractions in Punjab.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Outfit:wght@300;400;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="subpage">
+
+    <nav id="navbar" class="scrolled">
+        <div class="logo-container">
+            <a href="index.html" class="logo" style="text-decoration: none;">Royal Punjab</a>
+            <div id="weather-widget" class="weather-widget">
+                <span id="temp">--°C</span>
+                <span id="condition">Loading Weather...</span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="culture.html">Culture</a></li>
+            <li><a href="food.html">Food</a></li>
+            <li><a href="tourism.html" class="active">Tourism</a></li>
+            <li><a href="festivals.html">Festivals</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Scenic Panoramic Hero Header -->
+    <div class="tourism-hero">
+        <div class="tourism-hero-overlay"></div>
+        <div class="container tourism-hero-content">
+            <span class="script-subtitle fade-up" style="text-align: left; color: var(--gold);">Experience the Land of Peace</span>
+            <h1 class="fade-up delay-1" style="color: #ffffff; text-align: left; text-transform: uppercase; font-size: 4.5rem; font-family: var(--font-heading); text-shadow: 0 4px 15px rgba(0,0,0,0.4); letter-spacing: 3px; line-height: 1.1; margin-bottom: 1rem;">Explore Punjab</h1>
+            <p class="fade-up delay-2" style="color: rgba(255, 255, 255, 0.95); font-size: 1.4rem; max-width: 600px; text-shadow: 0 2px 10px rgba(0,0,0,0.4); margin-bottom: 2.5rem; font-weight: 300;">Discover world-famous architectural wonders, vibrant border ceremonies, and peaceful mustard landscapes stretching into the horizon.</p>
+            <a href="#destinations-details" class="btn-primary pill-btn fade-up delay-2" style="border-radius: 50px; font-size: 1.05rem; padding: 1.1rem 2.8rem;">Start Exploring</a>
+        </div>
+
+        <!-- Floating Category Selector Bar -->
+        <div class="floating-destinations-bar">
+            <div class="floating-destinations-container">
+                <!-- Golden Temple Card -->
+                <a href="#golden-temple" class="floating-dest-card">
+                    <img src="assets/Tourism_Page_Images/Golden Temple.jpg" alt="Golden Temple" class="floating-dest-img">
+                    <div class="floating-dest-overlay"></div>
+                    <span class="floating-dest-title">Golden Temple</span>
+                </a>
+                <!-- Mustard Fields Card -->
+                <a href="#mustard-fields" class="floating-dest-card">
+                    <img src="assets/Tourism_Page_Images/Lush Green Field.jpg" alt="Mustard Fields" class="floating-dest-img">
+                    <div class="floating-dest-overlay"></div>
+                    <span class="floating-dest-title">Mustard Fields</span>
+                </a>
+                <!-- Wagah Border Card -->
+                <a href="#wagah-border" class="floating-dest-card">
+                    <img src="assets/Tourism_Page_Images/Wagah_Border.jpg" alt="Wagah Border" class="floating-dest-img">
+                    <div class="floating-dest-overlay"></div>
+                    <span class="floating-dest-title">Wagah Border</span>
+                </a>
+                <!-- Rock Garden Card -->
+                <a href="#rock-garden" class="floating-dest-card">
+                    <img src="assets/Tourism_Page_Images/Rock garden.jfif" alt="Rock Garden" class="floating-dest-img">
+                    <div class="floating-dest-overlay"></div>
+                    <span class="floating-dest-title">Rock Garden</span>
+                </a>
+                <!-- Anandpur Sahib Card -->
+                <a href="#anandpur-sahib" class="floating-dest-card">
+                    <img src="assets/Tourism_Page_Images/Anandpur_sahib.webp" alt="Anandpur Sahib" class="floating-dest-img">
+                    <div class="floating-dest-overlay"></div>
+                    <span class="floating-dest-title">Anandpur Sahib</span>
+                </a>
+                <!-- Jallianwala Bagh Card -->
+                <a href="#jallianwala-bagh" class="floating-dest-card">
+                    <img src="assets/Tourism_Page_Images/jallianwala-bagh.jfif" alt="Jallianwala Bagh" class="floating-dest-img">
+                    <div class="floating-dest-overlay"></div>
+                    <span class="floating-dest-title">Jallianwala Bagh</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Destination Info Cards -->
+    <section id="destinations-details" class="section-padding glass-section" style="padding-top: 10rem;">
+        <div class="container">
+            
+            <!-- Golden Temple Detail -->
+            <div id="golden-temple" class="tour-detail-card reveal active">
+                <div class="tour-detail-img-wrapper">
+                    <img src="assets/Tourism_Page_Images/Golden Temple.jpg" alt="Golden Temple Amritsar" class="tour-detail-img">
+                    <div class="tour-badge">Spiritual Heart</div>
+                </div>
+                <div class="tour-detail-content">
+                    <span class="tour-detail-cursive">Harmandir Sahib</span>
+                    <h2>The Golden Temple</h2>
+                    <p class="tour-desc">Located in the historic city of Amritsar, the Sri Harmandir Sahib (Golden Temple) is the ultimate spiritual sanctuary of the Sikh faith. Built in the center of a majestic holy pool (Amrit Sarovar), the temple's gold-plated dome reflects beautifully, radiating divine peace.</p>
+                    <p class="tour-desc">Open to people of all beliefs, cast, and creeds, it represents ultimate equality. It also runs the world's largest free kitchen (Langar), serving hot community meals to over 100,000 visitors every single day.</p>
+                    <div class="tour-tips">
+                        <span class="tip-title">💡 Travel Tip:</span>
+                        <p>Visit during sunrise or late evening when the temple is beautifully illuminated, and listen to the peaceful live hymns echoing over the waters.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mustard Fields Detail -->
+            <div id="mustard-fields" class="tour-detail-card reverse reveal active">
+                <div class="tour-detail-img-wrapper">
+                    <img src="assets/Tourism_Page_Images/Lush Green Field.jpg" alt="Punjab Mustard Fields" class="tour-detail-img">
+                    <div class="tour-badge">Natural Charm</div>
+                </div>
+                <div class="tour-detail-content">
+                    <span class="tour-detail-cursive">Sarson ke Khet</span>
+                    <h2>Lush Mustard Fields</h2>
+                    <p class="tour-desc">Nothing defines the scenic beauty of rural Punjab more than the endless, vibrant yellow mustard (Sarson) fields swaying against clean blue skies. This sprawling rural landscape has inspired countless poets, films, and travelers worldwide.</p>
+                    <p class="tour-desc">Walking through these golden fields, you get to experience the authentic warmth of Punjab's agricultural heartlands, meet friendly local farmers, and observe natural village life operating in complete harmony.</p>
+                    <div class="tour-tips">
+                        <span class="tip-title">💡 Travel Tip:</span>
+                        <p>The fields bloom in full glory during the winter months (December to February). Perfect time to enjoy fresh Makki di Roti and Sarson da Saag straight from a village hearth!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wagah Border Detail -->
+            <div id="wagah-border" class="tour-detail-card reveal active">
+                <div class="tour-detail-img-wrapper">
+                    <img src="assets/Tourism_Page_Images/Wagah_Border.jpg" alt="Wagah Border Ceremony" class="tour-detail-img">
+                    <div class="tour-badge">High Energy</div>
+                </div>
+                <div class="tour-detail-content">
+                    <span class="tour-detail-cursive">Patriotic Pride</span>
+                    <h2>Wagah Border</h2>
+                    <p class="tour-desc">Wagah is the international border crossing between India (Amritsar) and Pakistan (Lahore). Every single evening before sunset, it hosts the world-famous "Beating Retreat" border ceremony, a high-octane display of national pride and military precision.</p>
+                    <p class="tour-desc">The atmosphere here is absolutely electric—filled with cheering crowds, roaring chants, high-stepping marching drills by border guards, and the symmetrical lowering of both nations' flags in complete coordination.</p>
+                    <div class="tour-tips">
+                        <span class="tip-title">💡 Travel Tip:</span>
+                        <p>Arrive at least 2 hours before the ceremony starts to secure a good seat in the grandstands, as it fills up very quickly every day.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rock Garden Detail -->
+            <div id="rock-garden" class="tour-detail-card reverse reveal active">
+                <div class="tour-detail-img-wrapper">
+                    <img src="assets/Tourism_Page_Images/Rock garden.jfif" alt="Rock Garden Chandigarh" class="tour-detail-img">
+                    <div class="tour-badge">Creative Masterpiece</div>
+                </div>
+                <div class="tour-detail-content">
+                    <span class="tour-detail-cursive">Chandigarh's Pride</span>
+                    <h2>The Rock Garden</h2>
+                    <p class="tour-desc">A magnificent testament to creativity and environmental sustainability, Chandigarh's Rock Garden is a massive 40-acre open-air exhibition. It was secretly created by local government official Nek Chand in 1957, entirely using discarded household and industrial waste.</p>
+                    <p class="tour-desc">The garden is divided into multi-tiered courtyards featuring sweeping waterfalls, narrow passages, and thousands of sculptures made of broken glass bangles, ceramic tiles, bottles, electrical plugs, and scrap metal, all depicting humans and animals.</p>
+                    <div class="tour-tips">
+                        <span class="tip-title">💡 Travel Tip:</span>
+                        <p>Wear comfortable walking shoes as the garden covers a vast walking maze. Keep your camera ready for the stunning scrap-tile animal collages!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anandpur Sahib Detail -->
+            <div id="anandpur-sahib" class="tour-detail-card reveal active">
+                <div class="tour-detail-img-wrapper">
+                    <img src="assets/Tourism_Page_Images/Anandpur_sahib.webp" alt="Anandpur Sahib Gurudwara" class="tour-detail-img">
+                    <div class="tour-badge">Holy & Majestic</div>
+                </div>
+                <div class="tour-detail-content">
+                    <span class="tour-detail-cursive">The City of Bliss</span>
+                    <h2>Anandpur Sahib</h2>
+                    <p class="tour-desc">Founded in 1665 by the ninth Sikh Guru, Guru Tegh Bahadur Sahib, Sri Anandpur Sahib is one of the most sacred and historically significant places in Sikhism. Nestled against the picturesque Shivalik Hills, its white marble shrines gleam beautifully, offering a profound sense of peace to all who visit.</p>
+                    <p class="tour-desc">It is here that Guru Gobind Singh Ji initiated the historic Khalsa Panth in 1699, transforming the Sikh community into a warrior-saint brotherhood. Today, it hosts the grand annual festival of Hola Mohalla, which showcases spectacular displays of traditional Sikh martial arts (Gatka), horse riding, and colors.</p>
+                    <div class="tour-tips">
+                        <span class="tip-title">💡 Travel Tip:</span>
+                        <p>Visit during Hola Mohalla in spring to witness the breathtaking martial arts exhibitions, and explore the nearby Virasat-e-Khalsa, a world-class museum celebrating 500 years of Sikh history.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jallianwala Bagh Detail -->
+            <div id="jallianwala-bagh" class="tour-detail-card reverse reveal active">
+                <div class="tour-detail-img-wrapper">
+                    <img src="assets/Tourism_Page_Images/jallianwala-bagh.jfif" alt="Jallianwala Bagh Memorial" class="tour-detail-img">
+                    <div class="tour-badge">National Heritage</div>
+                </div>
+                <div class="tour-detail-content">
+                    <span class="tour-detail-cursive">Sacred Martyrs' Memorial</span>
+                    <h2>Jallianwala Bagh</h2>
+                    <p class="tour-desc">Located just a short walk from the Golden Temple in Amritsar, Jallianwala Bagh is a public garden of deep historic and emotional significance. It stands as a solemn memorial to the hundreds of peaceful, unarmed Indian civilians who were tragically massacred by British troops on April 13, 1919, during the festival of Vaisakhi.</p>
+                    <p class="tour-desc">The garden has been preserved beautifully, retaining the original brick walls still scarred with bullet holes, the historic Martyrs' Well where many jumped to escape the gunfire, and a majestic Flame of Liberty memorial that burns continuously in honor of the martyrs.</p>
+                    <div class="tour-tips">
+                        <span class="tip-title">💡 Travel Tip:</span>
+                        <p>Walk through the memorial galleries which feature modern interactive exhibits and light-and-sound projections. Maintain a respectful silence as you pay tribute near the Martyrs' Well.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Cinematic Drone & Video Showcase Section -->
+    <section id="drone-cinema" class="section-padding dark-section" style="background: linear-gradient(180deg, #12281a 0%, #0a170f 100%); border-top: 1px solid rgba(197, 155, 39, 0.15);">
+        <div class="container">
+            <span class="script-subtitle text-center">Cinematic Experience</span>
+            <h2 class="section-title text-center" style="color: #ffffff;">Punjab From Above</h2>
+            <p class="text-center" style="max-width: 700px; margin: -3rem auto 4rem auto; color: rgba(253, 251, 247, 0.85); font-size: 1.15rem; font-weight: 300;">Immerse yourself in the golden fields, majestic white-marble shrines, and thunderous bhangra drums of Punjab through high-fidelity drone sweeps and cinematic views.</p>
+            
+            <div class="cinema-grid">
+                <!-- Large Featured Widescreen Theater Player -->
+                <div class="cinema-theater">
+                    <div class="video-player-wrapper">
+                        <!-- Custom floating glass tag -->
+                        <div class="video-overlay-tag">
+                            <span class="pulse-dot"></span>
+                            <span id="video-tag-text">Sacred Golden Temple Aerials</span>
+                        </div>
+                        <!-- Native Premium Widescreen Video Player -->
+                        <video id="main-cinema-player" src="assets/Videos/Golden_Temple_360_drone.mp4" autoplay muted loop controls style="width: 100%; height: 100%; object-fit: cover; border: none;"></video>
+                    </div>
+                </div>
+
+                <!-- Vertical Playlist Selection Card Stack -->
+                <div class="cinema-playlist">
+                    <h3 class="playlist-heading">Cinematic Playlist</h3>
+                    <div class="playlist-items">
+                        <!-- Clip 1 (Active) -->
+                        <div class="playlist-item active" data-video-id="assets/Videos/Golden_Temple_360_drone.mp4" data-tag="Sacred Golden Temple Aerials">
+                            <div class="playlist-thumb-wrapper">
+                                <img src="assets/Tourism_Page_Images/Golden Temple.jpg" alt="Golden Temple" class="playlist-thumb-img">
+                                <span class="play-icon">▶</span>
+                            </div>
+                            <div class="playlist-info">
+                                <h4>Sacred Amritsar Drone Flight</h4>
+                                <p>Glistening golden details & holy Sarovar waters from above.</p>
+                                <span class="playlist-duration">3:42</span>
+                            </div>
+                        </div>
+
+                        <!-- Clip 2 -->
+                        <div class="playlist-item" data-video-id="assets/Videos/Musatard_Field_closeup.mp4" data-tag="Bhangra Celebrations in the Fields">
+                            <div class="playlist-thumb-wrapper">
+                                <img src="assets/Culture_Page_Images/Bhangra.png" alt="Bhangra Utsav" class="playlist-thumb-img">
+                                <span class="play-icon">▶</span>
+                            </div>
+                            <div class="playlist-info">
+                                <h4>Energetic Bhangra Utsav</h4>
+                                <p>High-octane traditional dancing in the golden fields of Punjab.</p>
+                                <span class="playlist-duration">2:15</span>
+                            </div>
+                        </div>
+
+                        <!-- Clip 3 -->
+                        <div class="playlist-item" data-video-id="assets/Videos/Golden_Temple_Night_shot.mp4" data-tag="Anandpur Sahib Shivalik foothills flight">
+                            <div class="playlist-thumb-wrapper">
+                                <img src="assets/Tourism_Page_Images/Anandpur_sahib.webp" alt="Anandpur Sahib" class="playlist-thumb-img">
+                                <span class="play-icon">▶</span>
+                            </div>
+                            <div class="playlist-info">
+                                <h4>Anandpur Sahib & Shivalik Peaks</h4>
+                                <p>Cinematic sweep of majestic white marble shrines and mountain ranges.</p>
+                                <span class="playlist-duration">4:05</span>
+                            </div>
+                        </div>
+
+                        <!-- Clip 4 -->
+                        <div class="playlist-item" data-video-id="assets/Videos/bagha_border.mp4" data-tag="Wagah Border Ceremony">
+                            <div class="playlist-thumb-wrapper">
+                                <img src="assets/Tourism_Page_Images/Wagah_Border.jpg" alt="Wagah Border" class="playlist-thumb-img">
+                                <span class="play-icon">▶</span>
+                            </div>
+                            <div class="playlist-info">
+                                <h4>Wagah Border Ceremony</h4>
+                                <p>Electric beating retreat ceremony at the international border crossing.</p>
+                                <span class="playlist-duration">2:45</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curated Travel Packages Section -->
+    <section id="travel-packages" class="section-padding" style="background: #faf8f5;">
+        <div class="container">
+            <span class="script-subtitle text-center">Curated Journeys</span>
+            <h2 class="section-title text-center">Travel Experiences</h2>
+            <p class="text-center" style="max-width: 700px; margin: -3rem auto 4rem auto; color: #4a5a51; font-size: 1.15rem; font-weight: 300;">Select one of our all-inclusive, luxury-tailored travel packages to experience the royalty, spirituality, and timeless culture of Punjab firsthand.</p>
+            
+            <div class="package-grid">
+                <!-- Package 1 -->
+                <div class="package-card">
+                    <div class="package-img-header" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.65)), url('assets/Tourism_Page_Images/Golden Temple.jpg');">
+                        <span class="package-badge">Spiritual & Historic</span>
+                        <div class="package-meta">
+                            <span class="package-duration">2 Days / 1 Night</span>
+                            <span class="package-price">₹5,999<small>/person</small></span>
+                        </div>
+                    </div>
+                    <div class="package-content">
+                        <h3>Spiritual Amritsar Sojourn</h3>
+                        <p class="package-desc">Immerse yourself in the sacred serenity of the Golden Temple, pay tribute at Jallianwala Bagh, and witness the patriotic Wagah Border ceremony.</p>
+                        <ul class="package-inclusions">
+                            <li><span class="inclusion-bullet">✓</span> Golden Temple VIP Access & Guide</li>
+                            <li><span class="inclusion-bullet">✓</span> Front-row Seats at Wagah Border</li>
+                            <li><span class="inclusion-bullet">✓</span> Jallianwala Bagh Memorial Audio Tour</li>
+                            <li><span class="inclusion-bullet">✓</span> Amritsari Kulcha & Langar Tastings</li>
+                        </ul>
+                        <button class="btn btn-gold btn-book" data-package="Spiritual Amritsar Sojourn">Book Experience</button>
+                    </div>
+                </div>
+
+                <!-- Package 2 -->
+                <div class="package-card featured">
+                    <div class="package-img-header" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.65)), url('assets/Tourism_Page_Images/Anandpur_sahib.webp');">
+                        <span class="package-badge featured">Best Seller</span>
+                        <div class="package-meta">
+                            <span class="package-duration">3 Days / 2 Nights</span>
+                            <span class="package-price">₹9,999<small>/person</small></span>
+                        </div>
+                    </div>
+                    <div class="package-content">
+                        <h3>Royal Heritage & Museum Tour</h3>
+                        <p class="package-desc">Explore the holy foothills of Anandpur Sahib, marvel at the world-class Virasat-e-Khalsa, and experience the royalty of Patiala's Qila Mubarak.</p>
+                        <ul class="package-inclusions">
+                            <li><span class="inclusion-bullet">✓</span> Sri Anandpur Sahib Guided Pilgrimage</li>
+                            <li><span class="inclusion-bullet">✓</span> Entry tickets to Virasat-e-Khalsa</li>
+                            <li><span class="inclusion-bullet">✓</span> Patiala Qila Mubarak Walk & Curator</li>
+                            <li><span class="inclusion-bullet">✓</span> Royal Palace Dinner & Luxury Stay</li>
+                        </ul>
+                        <button class="btn btn-gold btn-book" data-package="Royal Heritage & Museum Tour">Book Experience</button>
+                    </div>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="package-card">
+                    <div class="package-img-header" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.65)), url('assets/Tourism_Page_Images/Lush Green Field.jpg');">
+                        <span class="package-badge">Rural & Cultural</span>
+                        <div class="package-meta">
+                            <span class="package-duration">2 Days / 2 Nights</span>
+                            <span class="package-price">₹7,499<small>/person</small></span>
+                        </div>
+                    </div>
+                    <div class="package-content">
+                        <h3>Timeless Rural Punjab Experience</h3>
+                        <p class="package-desc">Breathe the fresh air of the farming fields, ride a traditional tractor, stay in an authentic village cottage, and celebrate with a live Bhangra campfire show.</p>
+                        <ul class="package-inclusions">
+                            <li><span class="inclusion-bullet">✓</span> Organic Farm Stay & Clay Cottages</li>
+                            <li><span class="inclusion-bullet">✓</span> Tractor Ride & Mustard Field Walks</li>
+                            <li><span class="inclusion-bullet">✓</span> Live Bhangra & Dhol Bonfire Show</li>
+                            <li><span class="inclusion-bullet">✓</span> Farm-to-Table Sarson ka Saag & Makki di Roti</li>
+                        </ul>
+                        <button class="btn btn-gold btn-book" data-package="Timeless Rural Punjab Experience">Book Experience</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Punjab Map Explorer Section -->
+    <section id="map-explorer" class="section-padding dark-section" style="background: #0f2319; border-top: 1px solid rgba(197, 155, 39, 0.15); border-bottom: 1px solid rgba(197, 155, 39, 0.15);">
+        <div class="container">
+            <span class="script-subtitle text-center">Interactive Journey</span>
+            <h2 class="section-title text-center" style="color: #ffffff;">Punjab Map Explorer</h2>
+            <p class="text-center" style="max-width: 700px; margin: -3rem auto 4rem auto; color: rgba(253, 251, 247, 0.85); font-size: 1.15rem; font-weight: 300;">Click on any pulsing location pin on the map of Punjab to reveal its travel secrets, key attractions, and historical highlights.</p>
+            
+            <div class="map-explorer-grid">
+                <!-- Left: Stylized SVG Map of Punjab -->
+                <div class="map-visual-pane">
+                    <div class="map-container-wrapper">
+                        <!-- Stylized glowing Punjab outline SVG -->
+                        <svg id="punjab-svg-map" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="map-glow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#c59b27" stop-opacity="0.15" />
+                                    <stop offset="100%" stop-color="#12281a" stop-opacity="0" />
+                                </radialGradient>
+                                <linearGradient id="map-border-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#c59b27" />
+                                    <stop offset="50%" stop-color="#2d5a27" />
+                                    <stop offset="100%" stop-color="#c59b27" />
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Background glow aura -->
+                            <rect width="500" height="500" fill="url(#map-glow)" />
+                            
+                            <!-- Stylized Punjab Border Outline -->
+                            <path class="punjab-border" d="M 120 70 
+                                     C 190 60, 240 40, 290 80 
+                                     C 320 100, 360 80, 390 120
+                                     C 420 160, 440 210, 410 260
+                                     C 390 290, 400 340, 370 380
+                                     C 340 420, 320 450, 270 470
+                                     C 220 490, 160 460, 120 440
+                                     C 80 420, 50 370, 70 320
+                                     C 90 270, 60 210, 80 160
+                                     C 95 120, 80 90, 120 70 Z" 
+                                  fill="#12281a" stroke="url(#map-border-gradient)" stroke-width="3" filter="drop-shadow(0 0 10px rgba(197, 155, 39, 0.3))" />
+                            
+                            <!-- Internal grid overlay for high-tech feel -->
+                            <path d="M 100 100 L 400 400 M 150 450 L 350 50 M 50 250 L 450 250 M 250 50 L 250 450" 
+                                  stroke="rgba(253, 251, 247, 0.03)" stroke-width="1" stroke-dasharray="5,5" />
+                                  
+                            <!-- Connections between cities to represent routing paths -->
+                            <path d="M 120 160 L 240 270 M 340 190 L 240 270 M 380 320 L 240 270 M 310 390 L 240 270" 
+                                  stroke="rgba(197, 155, 39, 0.15)" stroke-width="1.5" stroke-dasharray="3,3" />
+
+                            <!-- Pulsing Map Pins -->
+                            <!-- Amritsar Pin -->
+                            <g class="map-pin active" data-location="amritsar" style="cursor: pointer;">
+                                <circle class="pin-pulse" cx="120" cy="160" r="14" />
+                                <circle class="pin-core" cx="120" cy="160" r="6" />
+                                <text x="120" y="140" class="pin-label">Amritsar</text>
+                            </g>
+
+                            <!-- Anandpur Sahib Pin -->
+                            <g class="map-pin" data-location="anandpur" style="cursor: pointer;">
+                                <circle class="pin-pulse" cx="340" cy="190" r="14" />
+                                <circle class="pin-core" cx="340" cy="190" r="6" />
+                                <text x="340" y="170" class="pin-label">Anandpur Sahib</text>
+                            </g>
+
+                            <!-- Ludhiana Pin -->
+                            <g class="map-pin" data-location="ludhiana" style="cursor: pointer;">
+                                <circle class="pin-pulse" cx="240" cy="270" r="14" />
+                                <circle class="pin-core" cx="240" cy="270" r="6" />
+                                <text x="240" y="250" class="pin-label">Ludhiana</text>
+                            </g>
+
+                            <!-- Chandigarh Pin -->
+                            <g class="map-pin" data-location="chandigarh" style="cursor: pointer;">
+                                <circle class="pin-pulse" cx="380" cy="320" r="14" />
+                                <circle class="pin-core" cx="380" cy="320" r="6" />
+                                <text x="380" y="300" class="pin-label">Chandigarh</text>
+                            </g>
+
+                            <!-- Patiala Pin -->
+                            <g class="map-pin" data-location="patiala" style="cursor: pointer;">
+                                <circle class="pin-pulse" cx="310" cy="390" r="14" />
+                                <circle class="pin-core" cx="310" cy="390" r="6" />
+                                <text x="310" y="370" class="pin-label">Patiala</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Right: Glassmorphic Explorer Card Details -->
+                <div class="map-details-pane">
+                    <div id="explorer-detail-card" class="explorer-card">
+                        <!-- Dynamically Swapped Content -->
+                        <div class="explorer-header">
+                            <span class="explorer-badge">Spiritual Heartland</span>
+                            <h3 class="explorer-title">Amritsar</h3>
+                        </div>
+                        <div class="explorer-body">
+                            <div class="explorer-thumb-wrapper">
+                                <img src="assets/Tourism_Page_Images/Golden Temple.jpg" alt="Amritsar" class="explorer-thumb">
+                            </div>
+                            <p class="explorer-desc">The holy city of Amritsar is the cultural capital of Punjab, housing the majestic Harmandir Sahib (Golden Temple) and the historical Jallianwala Bagh memorial. It offers a combination of divine peace, patriotic pride (Wagah Border), and world-famous street delicacies.</p>
+                            <div class="explorer-highlights">
+                                <h4>Key Attractions:</h4>
+                                <ul>
+                                    <li>🌟 Harmandir Sahib (Golden Temple)</li>
+                                    <li>🌟 Jallianwala Bagh Memorial</li>
+                                    <li>🌟 Wagah Border Retreat Ceremony</li>
+                                    <li>🌟 Heritage Street & Amritsari Food</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="explorer-footer">
+                            <span class="explorer-time">✈ Best Time: October to March</span>
+                            <a href="#golden-temple" class="btn btn-gold btn-explore-link">View Attractions</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Travel Gallery Section -->
+    <section id="travel-gallery" class="section-padding dark-section">
+        <div class="container">
+            <span class="script-subtitle text-center">Visual Splendors</span>
+            <h2 class="section-title text-center" style="color: #ffffff;">Travel Gallery</h2>
+            <p class="text-center" style="max-width: 700px; margin: -3rem auto 4rem auto; color: rgba(253, 251, 247, 0.85); font-size: 1.15rem; font-weight: 300;">Explore the authentic soul of Punjab through a curated visual journey capturing its timeless villages, lush fertile fields, serene historical temples, and high-spirited cultural festivals.</p>
+            
+            <div class="carousel-wrapper" style="max-width: 800px; margin: 0 auto; border: 2px solid var(--gold); border-radius: 20px; overflow: hidden; box-shadow: 0 15px 35px rgba(197, 155, 39, 0.2); aspect-ratio: 16/9; position: relative;">
+                <div class="carousel-inner" id="tourism-gallery-slider">
+                    <img src="assets/Tourism_Page_Images/Travel_Gallery_Section_Images/1.jfif" alt="Gallery Image 1" class="carousel-img active" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                    <img src="assets/Tourism_Page_Images/Travel_Gallery_Section_Images/2.jfif" alt="Gallery Image 2" class="carousel-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                    <img src="assets/Tourism_Page_Images/Travel_Gallery_Section_Images/3.jfif" alt="Gallery Image 3" class="carousel-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                    <img src="assets/Tourism_Page_Images/Travel_Gallery_Section_Images/4.jfif" alt="Gallery Image 4" class="carousel-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                    <img src="assets/Tourism_Page_Images/Travel_Gallery_Section_Images/5.jfif" alt="Gallery Image 5" class="carousel-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                    <img src="assets/Tourism_Page_Images/Travel_Gallery_Section_Images/6.jfif" alt="Gallery Image 6" class="carousel-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                    <img src="assets/Tourism_Page_Images/Travel_Gallery_Section_Images/7.jfif" alt="Gallery Image 7" class="carousel-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                    <img src="assets/Tourism_Page_Images/Travel_Gallery_Section_Images/8.jfif" alt="Gallery Image 8" class="carousel-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                </div>
+            </div>
+            <style>
+                #tourism-gallery-slider .carousel-img.active { opacity: 1 !important; z-index: 2; }
+            </style>
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    let tourImgs = document.querySelectorAll('#tourism-gallery-slider .carousel-img');
+                    if(tourImgs.length > 0) {
+                        let idx = 0;
+                        setInterval(() => {
+                            tourImgs[idx].classList.remove('active');
+                            idx = (idx + 1) % tourImgs.length;
+                            tourImgs[idx].classList.add('active');
+                        }, 1000);
+                    }
+                });
+            </script>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <h2 class="logo">Royal Punjab</h2>
+            <p>&copy; 2026 Royal Punjab Project. Created with Passion.</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.5;">
+                <a href="admin.html" style="color: inherit; text-decoration: none;">Admin Access</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Premium Lightbox Popup Modal -->
+    <div id="lightbox-modal" class="lightbox-modal">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <div class="lightbox-prev" id="lightbox-prev">&#10094;</div>
+        <div class="lightbox-next" id="lightbox-next">&#10095;</div>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Enlarged View">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- Beautiful Glassmorphic Booking Modal Overlay -->
+    <div id="booking-modal" class="booking-modal-overlay">
+        <div class="booking-modal-card">
+            <button id="close-booking-modal" class="booking-modal-close">×</button>
+            <div class="booking-header">
+                <span class="script-subtitle">Reservation Form</span>
+                <h2>Book Travel Experience</h2>
+                <p>Register your interest. Our royal travel concierge will contact you within 24 hours to finalize your itinerary.</p>
+            </div>
+            
+            <form id="travel-booking-form" class="booking-form">
+                <div class="form-group">
+                    <label for="booking-name">Full Name</label>
+                    <input type="text" id="booking-name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="booking-email">Email Address</label>
+                    <input type="email" id="booking-email" required placeholder="name@example.com">
+                </div>
+                <div class="form-row">
+                    <div class="form-group col">
+                        <label for="booking-package">Selected Package</label>
+                        <select id="booking-package" required>
+                            <option value="Spiritual Amritsar Sojourn">Spiritual Amritsar Sojourn</option>
+                            <option value="Royal Heritage & Museum Tour">Royal Heritage & Museum Tour</option>
+                            <option value="Timeless Rural Punjab Experience">Timeless Rural Punjab Experience</option>
+                        </select>
+                    </div>
+                    <div class="form-group col">
+                        <label for="booking-date">Date of Travel</label>
+                        <input type="date" id="booking-date" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="booking-message">Special Notes / Inquiries</label>
+                    <textarea id="booking-message" rows="3" placeholder="Tell us about food preferences, group size, or custom travel dates..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold w-100" style="padding: 1rem; font-size: 1.1rem; border-radius: 8px;">Confirm Booking Reservation</button>
+            </form>
+            
+            <!-- Success Overlay inside Card -->
+            <div id="booking-success-overlay" class="success-overlay">
+                <div class="success-content">
+                    <span class="success-icon">✓</span>
+                    <h3>Reservation Confirmed!</h3>
+                    <p id="booking-success-text">Thank you! Your travel booking reservation has been submitted successfully.</p>
+                    <button id="close-success-btn" class="btn btn-gold" style="padding: 0.6rem 2rem; border-radius: 5px;">Close Window</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "royal_punjab_fullstack",
+  "version": "1.0.0",
+  "description": "Royal Punjab Travel & Tourism Full-Stack Application",
+  "main": "frontend-server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2",
+    "express": "^4.19.2",
+    "http-proxy-middleware": "^3.0.0"
+  }
+}

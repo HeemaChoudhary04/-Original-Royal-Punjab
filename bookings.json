@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1779084321478,
+    "name": "John Doe",
+    "email": "john@example.com",
+    "package": "Royal Heritage & Museum Tour",
+    "date": "2026-06-15",
+    "message": "A customized luxury trip for a family of 4.",
+    "status": "Pending",
+    "bookingDate": "2026-05-18T06:05:21.479Z"
+  },
+  {
+    "id": "6a11656a2731f196b0994464",
+    "name": "Hema Test Booking",
+    "email": "hema@test.com",
+    "package": "Royal Heritage & Museum Tour",
+    "date": "2026-07-20",
+    "message": "Looking forward to it!",
+    "status": "Pending",
+    "bookingDate": "2026-05-23T08:29:30.679Z"
+  },
+  {
+    "id": "6a117e7bb152554e622164b7",
+    "name": "he,s",
+    "email": "heemachoudhary015@gmail.com",
+    "package": "Timeless Rural Punjab Experience",
+    "date": "2026-05-26",
+    "message": "",
+    "status": "Pending",
+    "bookingDate": "2026-05-23T10:16:27.243Z"
+  },
+  {
+    "id": "6a11dcdecadc5ff8ac7068b9",
+    "name": "he,s",
+    "email": "heemachoudhary015@gmail.com",
+    "package": "Amritsari Street Food Trail",
+    "date": "2026-05-27",
+    "message": "",
+    "status": "Pending",
+    "bookingDate": "2026-05-23T16:59:10.169Z"
+  },
+  {
+    "id": "6a11dd57cadc5ff8ac7068bb",
+    "name": "vikas",
+    "email": "sahaniji8990@gamil.com",
+    "package": "Royal Heritage & Museum Tour",
+    "date": "2026-05-31",
+    "message": "",
+    "status": "Pending",
+    "bookingDate": "2026-05-23T17:01:11.497Z"
+  },
+  {
+    "id": "6a129efa145dbb8be8f2f1ec",
+    "name": "he,s",
+    "email": "heemachoudhary015@gmail.com",
+    "package": "Dhaba & Rural Hearth Experience",
+    "date": "2026-05-27",
+    "message": "",
+    "status": "Pending",
+    "bookingDate": "2026-05-24T06:47:22.356Z"
+  },
+  {
+    "id": "6a129f64145dbb8be8f2f1ee",
+    "name": "gur",
+    "email": "heemachoudhary015@gmail.com",
+    "package": "Royal Heritage & Museum Tour",
+    "date": "2026-05-29",
+    "message": "",
+    "status": "Pending",
+    "bookingDate": "2026-05-24T06:49:08.598Z"
+  }
+]

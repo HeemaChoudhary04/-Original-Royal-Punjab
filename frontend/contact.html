@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Punjab | Contact Us</title>
+    <meta name="description" content="Get in touch with the Royal Punjab project.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="subpage">
+
+    <nav id="navbar" class="scrolled">
+        <div class="logo-container">
+            <a href="index.html" class="logo" style="text-decoration: none;">Royal Punjab</a>
+            <div id="weather-widget" class="weather-widget">
+                <span id="temp">--°C</span>
+                <span id="condition">Loading Weather...</span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="culture.html">Culture</a></li>
+            <li><a href="food.html">Food</a></li>
+            <li><a href="tourism.html">Tourism</a></li>
+            <li><a href="festivals.html">Festivals</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="subpage-header">
+        <div class="container">
+            <h1 class="reveal active">Contact Us</h1>
+            <p class="reveal active">Have questions or want to collaborate? Reach out to us below.</p>
+        </div>
+    </div>
+
+    <section id="contact" class="section-padding dark-section">
+        <div class="container">
+            <div class="contact-form-container reveal active">
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="Your Email">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Your Message"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                    <div id="formMessage" class="form-message"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <h2 class="logo">Royal Punjab</h2>
+            <p>&copy; 2026 Royal Punjab Project. Created with Passion.</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.5;">
+                <a href="admin.html" style="color: inherit; text-decoration: none;">Admin Access</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

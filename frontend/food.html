@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Punjab | Culinary Soul</title>
+    <meta name="description" content="Savor the authentic flavors, rich culinary traditions, and royal feasts of Punjab.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Outfit:wght@300;400;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .food-hero {
+            height: 75vh;
+            min-height: 550px;
+            background-image: url('assets/Food_Page_Images/food.jpg'); /* fallback background */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+        
+        /* Hero background slideshow layers */
+        .hero-bg-slides {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .hero-bg-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+        }
+        .hero-bg-slide.active {
+            opacity: 1;
+        }
+        
+        .food-hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(27, 59, 43, 0.75) 0%, rgba(27, 59, 43, 0.4) 40%, rgba(27, 59, 43, 0.85) 100%);
+            z-index: 1;
+        }
+        .food-hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 2rem;
+        }
+
+        /* Glassmorphic Grid & 3D Flip Card Layout */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .flip-card-container {
+            perspective: 1500px;
+            height: 550px;
+            position: relative;
+            scroll-margin-top: 120px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        .flip-card-container:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+        
+        .flip-card-front {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            padding: 1.8rem;
+            box-shadow: 0 10px 30px rgba(27, 59, 43, 0.04);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .flip-card-back {
+            background: linear-gradient(135deg, rgba(27, 59, 43, 0.96) 0%, rgba(12, 35, 25, 0.99) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid var(--gold);
+            padding: 1.8rem;
+            transform: rotateY(180deg);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            overflow-y: auto;
+            height: 100%;
+            box-shadow: 0 15px 35px rgba(27, 59, 43, 0.2);
+            text-align: left;
+        }
+        
+        .flip-card-back::-webkit-scrollbar {
+            width: 5px;
+        }
+        .flip-card-back::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .flip-card-back::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+
+        .recipe-section-title {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 0.3rem;
+            border-bottom: 1px solid rgba(197, 155, 39, 0.3);
+            padding-bottom: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+        .recipe-meta-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(197, 155, 39, 0.2);
+            border: 1px solid var(--gold);
+            color: #ffffff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+            letter-spacing: 0.5px;
+        }
+        .recipe-list {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        .recipe-list li {
+            margin-bottom: 0.4rem;
+            position: relative;
+            padding-left: 1.2rem;
+            line-height: 1.4;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .recipe-list li::before {
+            content: '✦';
+            color: var(--gold);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        .recipe-steps {
+            padding-left: 1.2rem;
+            font-size: 0.88rem;
+            line-height: 1.4;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 0;
+        }
+        .recipe-steps li {
+            margin-bottom: 0.5rem;
+        }
+
+        .food-card-img-wrapper {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-soft);
+        }
+        .food-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: block;
+        }
+        .flip-card-container:hover .food-card-img {
+            transform: scale(1.08);
+        }
+        .food-card-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--dark-bg);
+            color: var(--gold);
+            padding: 0.4rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 30px;
+            z-index: 2;
+            border: 1px solid rgba(197, 155, 39, 0.3);
+        }
+        .food-card-cursive {
+            font-family: var(--font-script);
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 0.2rem;
+            display: block;
+            text-align: left;
+        }
+        .flip-card-front h3 {
+            font-size: 1.8rem;
+            color: var(--dark-bg);
+            margin-bottom: 0.8rem;
+            font-family: var(--font-heading);
+            letter-spacing: 0.5px;
+            text-align: left;
+        }
+        .food-card-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 1.2rem;
+            flex-grow: 1;
+            text-align: left;
+        }
+        .food-card-tips {
+            background: var(--light-bg);
+            border-left: 3px solid var(--gold);
+            padding: 0.8rem 1rem;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+        .food-card-tips .tip-title {
+            font-weight: 700;
+            color: var(--dark-bg);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+        .food-card-tips p {
+            color: var(--text-muted);
+            margin-bottom: 0;
+            line-height: 1.4;
+        }
+
+        /* Sacred Langar Experience Section Styles */
+        #langar-experience {
+            background: linear-gradient(135deg, #0e251a 0%, #153b26 100%);
+            color: #ffffff;
+            border-top: 1px solid rgba(197, 155, 39, 0.15);
+            border-bottom: 1px solid rgba(197, 155, 39, 0.15);
+        }
+        #langar-experience .script-subtitle {
+            color: var(--gold);
+            text-shadow: none;
+            text-align: left;
+        }
+        #langar-experience h3 {
+            color: #ffffff;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-heading);
+            text-align: left;
+            letter-spacing: 1px;
+        }
+        #langar-experience p {
+            color: rgba(253, 251, 247, 0.85);
+            line-height: 1.6;
+            text-align: left;
+        }
+        .langar-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+        .langar-feat-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 1.2rem;
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            backdrop-filter: blur(5px);
+            text-align: left;
+        }
+        .langar-feat-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(197, 155, 39, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .langar-feat-item h4 {
+            color: var(--gold);
+            font-family: var(--font-heading);
+            margin-bottom: 0.5rem;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+        }
+        .langar-feat-item p {
+            font-size: 0.95rem;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, 0.75) !important;
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 992px) {
+            .langar-features {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .food-grid {
+                grid-template-columns: 1fr;
+            }
+            .flip-card-container {
+                height: 580px; /* slightly more height on small screens */
+            }
+        }
+
+        /* Custom Carousel Layout & Opacity Fixes */
+        .carousel-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .carousel-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out, transform 5s linear !important;
+            z-index: 1;
+        }
+        .carousel-img.active {
+            opacity: 1 !important;
+            transform: scale(1.05) !important;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body class="subpage">
+
+    <nav id="navbar" class="scrolled">
+        <div class="logo-container">
+            <a href="index.html" class="logo" style="text-decoration: none;">Royal Punjab</a>
+            <div id="weather-widget" class="weather-widget">
+                <span id="temp">--°C</span>
+                <span id="condition">Loading Weather...</span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="culture.html">Culture</a></li>
+            <li><a href="food.html" class="active">Food</a></li>
+            <li><a href="tourism.html">Tourism</a></li>
+            <li><a href="festivals.html">Festivals</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Scenic Culinary Hero Header -->
+    <div class="food-hero">
+        <!-- Dynamic Background Slideshow -->
+        <div class="hero-bg-slides">
+            <div class="hero-bg-slide active" style="background-image: url('assets/Food_Page_Images/food.jpg');"></div>
+            <div class="hero-bg-slide" style="background-image: url('assets/Food_Page_Images/royal_banquet_spread.jpg');"></div>
+            <div class="hero-bg-slide" style="background-image: url('assets/Food_Page_Images/street_food_stall.jpg');"></div>
+            <div class="hero-bg-slide" style="background-image: url('assets/Food_Page_Images/food2.jpg');"></div>
+        </div>
+        <div class="food-hero-overlay"></div>
+        <div class="container food-hero-content">
+            <span class="script-subtitle fade-up" style="text-align: left; color: var(--gold);">Taste the Royal Heritage</span>
+            <h1 class="fade-up delay-1" style="color: #ffffff; text-align: left; text-transform: uppercase; font-size: 4.5rem; font-family: var(--font-heading); text-shadow: 0 4px 15px rgba(0,0,0,0.4); letter-spacing: 3px; line-height: 1.1; margin-bottom: 1rem;">Culinary Soul</h1>
+            <p class="fade-up delay-2" style="color: rgba(255, 255, 255, 0.95); font-size: 1.4rem; max-width: 600px; text-shadow: 0 2px 10px rgba(0,0,0,0.4); margin-bottom: 2.5rem; font-weight: 300;">Indulge in a rich, buttery journey through slow-cooked winter delicacies, tandoori masterpieces, and the legendary hospitality of Punjab.</p>
+            <a href="#dishes-details" class="btn-primary pill-btn fade-up delay-2" style="border-radius: 50px; font-size: 1.05rem; padding: 1.1rem 2.8rem;">Explore the Feast</a>
+        </div>
+
+        <!-- Floating Category Selector Bar -->
+        <div class="floating-destinations-bar">
+            <div class="floating-destinations-container">
+                <!-- Sarson da Saag Card -->
+                <a href="#sarson-saag" class="floating-dest-card">
+                    <img src="assets/Food_Page_Images/makki_roti_saag.png" alt="Sarson da Saag" class="floating-dest-img">
+                    <div class="floating-dest-overlay"></div>
+                    <span class="floating-dest-title">Sarson da Saag</span>
+                </a>
+                <!-- Butter Chicken Card -->
+                <a href="#butter-chicken" class="floating-dest-card">
+                    <img src="assets/Food_Page_Images/butter_chicken.png" alt="Butter Chicken" class="floating-dest-img">
+                    <div class="floating-dest-overlay"></div>
+                    <span class="floating-dest-title">Butter Chicken</span>
+                </a>
+                <!-- Chole Bhature Card -->
+                <a href="#chole-bhature" class="floating-dest-card">
+                    <img src="assets/Food_Page_Images/street_food_stall.jpg" alt="Chole Bhature" class="floating-dest-img">
+                    <div class="floating-dest-overlay"></div>
+                    <span class="floating-dest-title">Chole Bhature</span>
+                </a>
+                <!-- Paneer Tikka Card -->
+                <a href="#paneer-tikka" class="floating-dest-card">
+                    <img src="assets/Food_Page_Images/food4.jpg" alt="Paneer Tikka" class="floating-dest-img">
+                    <div class="floating-dest-overlay"></div>
+                    <span class="floating-dest-title">Paneer Tikka</span>
+                </a>
+                <!-- Amritsari Kulcha Card -->
+                <a href="#amritsari-kulcha" class="floating-dest-card">
+                    <img src="assets/Food_Page_Images/amritsari_kulcha.png" alt="Amritsari Kulcha" class="floating-dest-img">
+                    <div class="floating-dest-overlay"></div>
+                    <span class="floating-dest-title">Dhaba Style</span>
+                </a>
+                <!-- Shahi Jalebi & Lassi Card -->
+                <a href="#sweet-lassi" class="floating-dest-card">
+                    <img src="assets/Food_Page_Images/til_gajak.jpg" alt="Shahi Jalebi & Lassi" class="floating-dest-img">
+                    <div class="floating-dest-overlay"></div>
+                    <span class="floating-dest-title">Harvest Sweets</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Carousel & Core Story Section -->
+    <section id="food-intro" class="section-padding glass-section" style="padding-top: 10rem;">
+        <div class="container">
+            <div class="two-col reverse">
+                <div class="carousel-wrapper">
+                    <div class="carousel-inner" id="food-carousel">
+                        <img src="assets/Food_Page_Images/makki_roti_saag.png" alt="Sarson da Saag & Makki di Roti" class="carousel-img active">
+                        <img src="assets/Food_Page_Images/til_gajak.jpg" alt="Rich Churned Saffron Sweet Lassi" class="carousel-img">
+                        <img src="assets/Food_Page_Images/butter_chicken.png" alt="Velvety Creamy Butter Chicken" class="carousel-img">
+                        <img src="assets/Food_Page_Images/street_food_stall.jpg" alt="Slow-Simmered Traditional Dal Makhani" class="carousel-img">
+                        <img src="assets/Food_Page_Images/amritsari_kulcha.png" alt="Flaky Crispy Amritsari Kulcha" class="carousel-img">
+                    </div>
+                </div>
+                <div class="text-content reveal active">
+                    <span class="script-subtitle">A Feast for the Senses</span>
+                    <h3>The Punjabi Kitchen</h3>
+                    <p>Punjabi cuisine is famously robust, wholesome, and generous—mirroring the warm-hearted spirit of its people. Traditionally cooked over slow earthen woodfire stoves (chulhas), the dishes are enriched with large dollops of home-churned butter, pure desi ghee, and fragrant freshly ground spices.</p>
+                    <p>From the farming fields of the rural heartlands to the royal kitchens of ancient maharajas, the flavors of Punjab represent a deep celebration of life, harvest, and community eating.</p>
+                    <ul class="food-list" style="list-style: none; padding-left: 0; margin-top: 1.5rem;">
+                        <li style="margin-bottom: 0.8rem; font-size: 1.1rem; color: var(--text-main);"><span style="color: var(--gold); margin-right: 10px;">★</span> <strong>Makki di Roti & Sarson da Saag</strong> - The winter heartbeat of Punjab.</li>
+                        <li style="margin-bottom: 0.8rem; font-size: 1.1rem; color: var(--text-main);"><span style="color: var(--gold); margin-right: 10px;">★</span> <strong>Butter Chicken & Dal Makhani</strong> - Royal legacy and rich, creamy classics.</li>
+                        <li style="margin-bottom: 0.8rem; font-size: 1.1rem; color: var(--text-main);"><span style="color: var(--gold); margin-right: 10px;">★</span> <strong>Amritsari Kulcha & Thick Lassi</strong> - Crisp, layered street delicacies.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sacred Langar Experience Section -->
+    <section id="langar-experience" class="section-padding" style="padding-top: 6rem; padding-bottom: 6rem; background: linear-gradient(rgba(14, 37, 26, 0.93), rgba(21, 59, 38, 0.95)), url('assets/Food_Page_Images/Langar_Images/1.jfif') center/cover no-repeat fixed !important;">
+        <div class="container">
+            <div class="two-col">
+                <div class="text-content reveal">
+                    <span class="script-subtitle">Sacred Devotion & Seva</span>
+                    <h3>The Divine Langar Experience</h3>
+                    <p class="lead-text" style="font-size: 1.25rem; color: var(--gold); font-weight: 500; margin-bottom: 1.2rem;">"Langar" is the historic Sikh tradition of community kitchen serving free vegetarian meals to all, regardless of caste, status, gender, or creed.</p>
+                    
+                    <p>Established by Guru Nanak Dev Ji in the 15th century, the Langar represents the ultimate form of equality, community service, and unconditional hospitality. Here, the values of compassion and selflessness are brought to life through action.</p>
+                    
+                    <div class="langar-features">
+                        <div class="langar-feat-item">
+                            <h4>🤝 Absolute Equality</h4>
+                            <p>Everyone sits together in identical rows on the floor (known as Pangat). Kings, scholars, and peasants dine side-by-side, dismantling all social and caste hierarchies.</p>
+                        </div>
+                        <div class="langar-feat-item">
+                            <h4>🥣 Universal Service</h4>
+                            <p>Every meal is entirely vegetarian, cooked with the highest standards of hygiene to ensure that anyone of any religious or dietary background can eat together safely.</p>
+                        </div>
+                        <div class="langar-feat-item">
+                            <h4>🙏 Spirit of Seva</h4>
+                            <p>All preparation, from chopping fresh vegetables, rolling rotis, stirring cauldrons, to serving and washing plates, is done entirely by volunteers (Sevadars).</p>
+                        </div>
+                        <div class="langar-feat-item">
+                            <h4>✨ Colossal Scale</h4>
+                            <p>The kitchen at Amritsar's Golden Temple feeds over 100,000 people daily, powered purely by voluntary contributions of money, dry goods, and selfless labor.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-wrapper reveal" style="position: relative; max-width: 500px; width: 100%;">
+                    <div class="carousel-inner" id="langar-carousel" style="border: 2px solid var(--gold); border-radius: 24px; overflow: hidden; box-shadow: 0 15px 35px rgba(197, 155, 39, 0.2); aspect-ratio: 4/3; min-height: 380px;">
+                        <img src="assets/Food_Page_Images/Langar_Images/1.jfif" alt="Rows of communal dining - Langar equality" class="carousel-img active">
+                        <img src="assets/Food_Page_Images/Langar_Images/2.jfif" alt="Cooking service in massive cauldrons" class="carousel-img">
+                        <img src="assets/Food_Page_Images/Langar_Images/3.jfif" alt="Preparing massive amounts of fresh flatbreads" class="carousel-img">
+                        <img src="assets/Food_Page_Images/Langar_Images/4.jfif" alt="Community volunteers cutting vegetables" class="carousel-img">
+                        <img src="assets/Food_Page_Images/Langar_Images/5.jfif" alt="Serving the universal meal with devotion" class="carousel-img">
+                        <img src="assets/Food_Page_Images/Langar_Images/6.jfif" alt="Communal cleaning and dishwashing service" class="carousel-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Culinary Delicacies (Glassmorphic Grid) -->
+    <section id="dishes-details" class="section-padding glass-section" style="border-top: 1px solid rgba(197, 155, 39, 0.1); padding-top: 6rem;">
+        <div class="container">
+            <span class="script-subtitle text-center">Handcrafted Recipes</span>
+            <h2 class="section-title text-center">Culinary Delicacies</h2>
+            <p class="text-center" style="max-width: 700px; margin: -3rem auto 4rem auto; color: var(--text-muted); font-size: 1.15rem; font-weight: 300;">Explore our curated selection of signature Punjabi dishes, featuring time-tested spices and wholesome ingredients.</p>
+
+            <div class="food-grid">
+                <!-- Sarson da Saag Card -->
+                <div id="sarson-saag" class="flip-card-container reveal active">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="food-card-img-wrapper">
+                                <img src="assets/Food_Page_Images/makki_roti_saag.png" alt="Sarson da Saag & Makki di Roti" class="food-card-img">
+                                <div class="food-card-badge">Winter Signature</div>
+                            </div>
+                            <span class="food-card-cursive">Traditional Soul Food</span>
+                            <h3>Sarson da Saag & Makki di Roti</h3>
+                            <p class="food-card-desc">Slow-cooked mustard greens, bathua, and spinach, blended with maize flour and cooked in earthen pots. Served with rustic cornmeal flatbreads, homemade butter, jaggery, and green chilies.</p>
+                            <div class="food-card-tips">
+                                <span class="tip-title">💡 Interactive Card:</span>
+                                <p>Hover to flip and reveal the authentic recipe & cooking steps!</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <span class="recipe-section-title">Sarson da Saag</span>
+                            <span class="recipe-meta-badge">⏱ Prep: 30m | Cook: 60m</span>
+                            <h4 style="color: var(--gold); font-family: var(--font-heading); margin-bottom: 0.3rem; font-size: 1.05rem;">Ingredients:</h4>
+                            <ul class="recipe-list">
+                                <li>Fresh Mustard Greens (Saag) & Spinach</li>
+                                <li>Bathua & Maize Flour (Makki Atta)</li>
+                                <li>Ginger, Garlic & Fresh Green Chilies</li>
+                                <li>Pure Desi Ghee & Fresh Butter</li>
+                            </ul>
+                            <h4 style="color: var(--gold); font-family: var(--font-heading); margin-bottom: 0.3rem; font-size: 1.05rem;">Steps to Cook:</h4>
+                            <ol class="recipe-steps">
+                                <li>Clean and boil greens with chopped ginger, garlic, and green chilies until fully tender.</li>
+                                <li>Mash the greens into a coarse puree, then slow-simmer with maize flour to thicken.</li>
+                                <li>Prepare a fresh tempering (tadka) of ghee, sautéed onions, and garlic, and pour over the hot saag.</li>
+                                <li>Serve hot, loaded with fresh white butter, alongside warm Makki di Rotis.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Butter Chicken Card -->
+                <div id="butter-chicken" class="flip-card-container reveal active">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="food-card-img-wrapper">
+                                <img src="assets/Food_Page_Images/butter_chicken.png" alt="Butter Chicken" class="food-card-img">
+                                <div class="food-card-badge">Royal Masterpiece</div>
+                            </div>
+                            <span class="food-card-cursive">Tandoori Creamy Delight</span>
+                            <h3>Murgh Makhani & Royal Grills</h3>
+                            <p class="food-card-desc">Charcoal-grilled tandoori chicken simmered in a rich tomato and butter-rich gravy, alongside traditional seekh kebabs and aromatic handi curries served in grand brass utensils.</p>
+                            <div class="food-card-tips">
+                                <span class="tip-title">💡 Interactive Card:</span>
+                                <p>Hover to flip and reveal the authentic recipe & cooking steps!</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <span class="recipe-section-title">Murgh Makhani</span>
+                            <span class="recipe-meta-badge">⏱ Prep: 20m | Cook: 40m</span>
+                            <h4 style="color: var(--gold); font-family: var(--font-heading); margin-bottom: 0.3rem; font-size: 1.05rem;">Ingredients:</h4>
+                            <ul class="recipe-list">
+                                <li>Chicken thighs & Spiced Yogurt Marinade</li>
+                                <li>Fresh Tomato Puree & Cashew paste</li>
+                                <li>Fresh Dairy Cream & Unsalted Butter</li>
+                                <li>Kasuri Methi (Fenugreek) & Garam Masala</li>
+                            </ul>
+                            <h4 style="color: var(--gold); font-family: var(--font-heading); margin-bottom: 0.3rem; font-size: 1.05rem;">Steps to Cook:</h4>
+                            <ol class="recipe-steps">
+                                <li>Marinate chicken in spiced yogurt, then grill/bake until charred and smoky.</li>
+                                <li>Simmer a luxurious gravy of tomato puree, cashew paste, and generous butter.</li>
+                                <li>Stir in the grilled chicken pieces and cook gently on low heat.</li>
+                                <li>Finish with heavy fresh cream and crushed dried fenugreek leaves (kasuri methi).</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chole Bhature Card -->
+                <div id="chole-bhature" class="flip-card-container reveal active">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="food-card-img-wrapper">
+                                <img src="assets/Food_Page_Images/street_food_stall.jpg" alt="Chole Bhature" class="food-card-img">
+                                <div class="food-card-badge">Street Classic</div>
+                            </div>
+                            <span class="food-card-cursive">Rich & Spicy Morning</span>
+                            <h3>Amritsari Chole Bhature & Samosas</h3>
+                            <p class="food-card-desc">A spicy, tangy chickpea curry slow-cooked with pomegranate seed spices, served with soft, puffed bhature and golden-fried samosas prepared freshly by legacy street-side vendors.</p>
+                            <div class="food-card-tips">
+                                <span class="tip-title">💡 Interactive Card:</span>
+                                <p>Hover to flip and reveal the authentic recipe & cooking steps!</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <span class="recipe-section-title">Amritsari Chole</span>
+                            <span class="recipe-meta-badge">⏱ Prep: 15m | Cook: 45m</span>
+                            <h4 style="color: var(--gold); font-family: var(--font-heading); margin-bottom: 0.3rem; font-size: 1.05rem;">Ingredients:</h4>
+                            <ul class="recipe-list">
+                                <li>Chickpeas & Black Tea bags (for dark color)</li>
+                                <li>Pomegranate Seeds (Anardana) & Chole spices</li>
+                                <li>Onions, Ginger-Garlic paste & Green Chilies</li>
+                                <li>All-Purpose Flour (Maida) & Yogurt (for Bhatura)</li>
+                            </ul>
+                            <h4 style="color: var(--gold); font-family: var(--font-heading); margin-bottom: 0.3rem; font-size: 1.05rem;">Steps to Cook:</h4>
+                            <ol class="recipe-steps">
+                                <li>Boil chickpeas with tea bags and whole dry spices until soft and dark.</li>
+                                <li>Sauté chopped onions, ginger, and green chilies, then stir in tangy anardana-spiced chole masala.</li>
+                                <li>Add boiled chickpeas and simmer slowly until thick and aromatic.</li>
+                                <li>Roll out leavened flour dough and deep-fry puffed, crispy golden bhaturas.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paneer Tikka Card -->
+                <div id="paneer-tikka" class="flip-card-container reveal active">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="food-card-img-wrapper">
+                                <img src="assets/Food_Page_Images/food4.jpg" alt="Paneer Tikka" class="food-card-img">
+                                <div class="food-card-badge">Clay Oven Treat</div>
+                            </div>
+                            <span class="food-card-cursive">Smoky Vegetarian Classic</span>
+                            <h3>Tandoori Paneer Tikka</h3>
+                            <p class="food-card-desc">Premium cubes of fresh paneer marinated in a robust tandoori yogurt spice blend, skewered with bell peppers and onions, and charred to juicy perfection in a clay tandoor.</p>
+                            <div class="food-card-tips">
+                                <span class="tip-title">💡 Interactive Card:</span>
+                                <p>Hover to flip and reveal the authentic recipe & cooking steps!</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <span class="recipe-section-title">Paneer Tikka</span>
+                            <span class="recipe-meta-badge">⏱ Prep: 15m | Cook: 25m</span>
+                            <h4 style="color: var(--gold); font-family: var(--font-heading); margin-bottom: 0.3rem; font-size: 1.05rem;">Ingredients:</h4>
+                            <ul class="recipe-list">
+                                <li>Fresh Paneer blocks & Bell Peppers / Onions</li>
+                                <li>Thick Hung Curd & Mustard Oil</li>
+                                <li>Ginger-Garlic Paste & Tandoori Spices</li>
+                                <li>Kashmiri Red Chili & Chat Masala / Lemon</li>
+                            </ul>
+                            <h4 style="color: var(--gold); font-family: var(--font-heading); margin-bottom: 0.3rem; font-size: 1.05rem;">Steps to Cook:</h4>
+                            <ol class="recipe-steps">
+                                <li>Cut fresh paneer and vegetables into uniform large chunks.</li>
+                                <li>Whisk curd, hot mustard oil, red chili, and ginger-garlic paste to create marinade.</li>
+                                <li>Coat paneer and vegetables thoroughly, marinating for 30 minutes.</li>
+                                <li>Skewer and roast in tandoor or oven until edges are charred; finish with chat masala.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Amritsari Kulcha Card -->
+                <div id="amritsari-kulcha" class="flip-card-container reveal active">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="food-card-img-wrapper">
+                                <img src="assets/Food_Page_Images/amritsari_kulcha.png" alt="Amritsari Kulcha" class="food-card-img">
+                                <div class="food-card-badge">Dhaba Experience</div>
+                            </div>
+                            <span class="food-card-cursive">Crispy Layered Goodness</span>
+                            <h3>Vibrant Dhaba Eating Culture</h3>
+                            <p class="food-card-desc">Dine beneath colorful wooden wheels inside a lively Punjabi Dhaba. Taste hot, hand-crushed Amritsari Kulchas stuffed with spiced potatoes and paneer, dripping in fresh butter.</p>
+                            <div class="food-card-tips">
+                                <span class="tip-title">💡 Interactive Card:</span>
+                                <p>Hover to flip and reveal the authentic recipe & cooking steps!</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <span class="recipe-section-title">Amritsari Kulcha</span>
+                            <span class="recipe-meta-badge">⏱ Prep: 20m | Cook: 30m</span>
+                            <h4 style="color: var(--gold); font-family: var(--font-heading); margin-bottom: 0.3rem; font-size: 1.05rem;">Ingredients:</h4>
+                            <ul class="recipe-list">
+                                <li>Refined flour (Maida) & Ghee (for layering)</li>
+                                <li>Boiled mashed Potatoes & Crushed Paneer</li>
+                                <li>Coriander seeds & Fresh Green Chilies</li>
+                                <li>Amritsari Salt, Chat Masala & Ghee/Butter</li>
+                            </ul>
+                            <h4 style="color: var(--gold); font-family: var(--font-heading); margin-bottom: 0.3rem; font-size: 1.05rem;">Steps to Cook:</h4>
+                            <ol class="recipe-steps">
+                                <li>Knead flour and roll thin, folding repeatedly with ghee to build multi-layers.</li>
+                                <li>Mash potatoes, paneer, chilies, and crushed coriander seeds together for stuffing.</li>
+                                <li>Stuff and roll the layered dough, slapping it onto clay tandoor walls.</li>
+                                <li>Bake until golden blistered, gently crush by hand, and drench in salted butter.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sweet Jalebi & Lassi Card -->
+                <div id="sweet-lassi" class="flip-card-container reveal active">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="food-card-img-wrapper">
+                                <img src="assets/Food_Page_Images/til_gajak.jpg" alt="Traditional Harvest Til Gajak & Sweets" class="food-card-img">
+                                <div class="food-card-badge">Winter Harvest Sweets</div>
+                            </div>
+                            <span class="food-card-cursive">The Sweet Grandeur</span>
+                            <h3>Traditional Til Gajak & Sweets</h3>
+                            <p class="food-card-desc">Savor the crunchy, sesame-rich traditional til gajak and rewri, slow-prepared during winter harvests and Lohri celebrations, alongside hot saffron jalebis and thick, cold sweet lassi.</p>
+                            <div class="food-card-tips">
+                                <span class="tip-title">💡 Interactive Card:</span>
+                                <p>Hover to flip and reveal the authentic recipe & cooking steps!</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <span class="recipe-section-title">Til Gajak & Sweets</span>
+                            <span class="recipe-meta-badge">⏱ Prep: 10m | Cook: 20m</span>
+                            <h4 style="color: var(--gold); font-family: var(--font-heading); margin-bottom: 0.3rem; font-size: 1.05rem;">Ingredients:</h4>
+                            <ul class="recipe-list">
+                                <li>White Sesame Seeds (Til) & Pure Gur (Jaggery)</li>
+                                <li>Desi Ghee (Clarified Butter)</li>
+                                <li>Cardamom Powder (Elaichi)</li>
+                                <li>Slivered Roasted Almonds & Pistachios</li>
+                            </ul>
+                            <h4 style="color: var(--gold); font-family: var(--font-heading); margin-bottom: 0.3rem; font-size: 1.05rem;">Steps to Cook:</h4>
+                            <ol class="recipe-steps">
+                                <li>Dry roast white sesame seeds on low flame until slightly nutty and golden.</li>
+                                <li>Melt jaggery with a splash of water and ghee until it reaches hard-crack consistency.</li>
+                                <li>Quickly stir in the roasted sesame, cardamom, and slivered nuts.</li>
+                                <li>Spread flat on a greased surface, roll thin while hot, and slice into crispy bars.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curated Culinary Experience Tour Packages -->
+    <section id="travel-packages" class="section-padding" style="background: #faf8f5;">
+        <div class="container">
+            <span class="script-subtitle text-center">Curated Food Tours</span>
+            <h2 class="section-title text-center">Culinary Journeys</h2>
+            <p class="text-center" style="max-width: 700px; margin: -3rem auto 4rem auto; color: #4a5a51; font-size: 1.15rem; font-weight: 300;">Choose one of our exclusive, all-inclusive luxury culinary packages to experience the tastes, dhabas, and heritage recipe kitchens of Punjab.</p>
+            
+            <div class="package-grid">
+                <!-- Package 1 -->
+                <div class="package-card">
+                    <div class="package-img-header" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.65)), url('assets/Food_Page_Images/street_food_stall.jpg');">
+                        <span class="package-badge">Street Food Trail</span>
+                        <div class="package-meta">
+                            <span class="package-duration">1 Day / Afternoon & Evening</span>
+                            <span class="package-price">₹2,999<small>/person</small></span>
+                        </div>
+                    </div>
+                    <div class="package-content">
+                        <h3>Amritsari Street Food Trail</h3>
+                        <p class="package-desc">A guided walking tour through Amritsar's ancient Heritage Street, tasting historical recipes from century-old family shops.</p>
+                        <ul class="package-inclusions">
+                            <li><span class="inclusion-bullet">✓</span> Legendary Stuffed Kulcha Breakfast</li>
+                            <li><span class="inclusion-bullet">✓</span> Live Samosa, Jalebi & Lassi Tastings</li>
+                            <li><span class="inclusion-bullet">✓</span> Century-old Dhaba Dal Makhani Dinner</li>
+                            <li><span class="inclusion-bullet">✓</span> Certified Food Historian Escort Guide</li>
+                        </ul>
+                        <button class="btn btn-gold btn-book" data-package="Amritsari Street Food Trail">Book Experience</button>
+                    </div>
+                </div>
+
+                <!-- Package 2 -->
+                <div class="package-card featured">
+                    <div class="package-img-header" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.65)), url('assets/Food_Page_Images/makki_roti_saag.png');">
+                        <span class="package-badge featured">Best Seller</span>
+                        <div class="package-meta">
+                            <span class="package-duration">2 Days / 1 Night</span>
+                            <span class="package-price">₹4,999<small>/person</small></span>
+                        </div>
+                    </div>
+                    <div class="package-content">
+                        <h3>Dhaba & Rural Hearth Experience</h3>
+                        <p class="package-desc">Breathe the fresh air of agricultural fields, learn to cook Saag on a traditional woodfire stove, and sleep in standard clay cottages.</p>
+                        <ul class="package-inclusions">
+                            <li><span class="inclusion-bullet">✓</span> Organic Farm-to-Table Cooking Masterclass</li>
+                            <li><span class="inclusion-bullet">✓</span> Slow-cooked Sarson ka Saag & Maize Roti</li>
+                            <li><span class="inclusion-bullet">✓</span> Traditional Clay Pot Yogurt Churning session</li>
+                            <li><span class="inclusion-bullet">✓</span> Cozy Clay Cottage Stay & Dhol Music Campfire</li>
+                        </ul>
+                        <button class="btn btn-gold btn-book" data-package="Dhaba & Rural Hearth Experience">Book Experience</button>
+                    </div>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="package-card">
+                    <div class="package-img-header" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.65)), url('assets/Food_Page_Images/royal_banquet_spread.jpg');">
+                        <span class="package-badge">Royal Banquet</span>
+                        <div class="package-meta">
+                            <span class="package-duration">1 Premium Evening</span>
+                            <span class="package-price">₹7,999<small>/person</small></span>
+                        </div>
+                    </div>
+                    <div class="package-content">
+                        <h3>Royal Palace Culinary Banquet</h3>
+                        <p class="package-desc">Dine like the grand Maharajas of Patiala, experiencing a stunning multi-course gourmet menu prepared inside a heritage palace venue.</p>
+                        <ul class="package-inclusions">
+                            <li><span class="inclusion-bullet">✓</span> Exquisite Dinner inside Patiala Palace Grounds</li>
+                            <li><span class="inclusion-bullet">✓</span> Premium Secret Spiced Mughlai & Fusion Menu</li>
+                            <li><span class="inclusion-bullet">✓</span> Interaction & Curated details from the Head Chef</li>
+                            <li><span class="inclusion-bullet">✓</span> Live Traditional Sitar & Classical Music recital</li>
+                        </ul>
+                        <button class="btn btn-gold btn-book" data-package="Royal Palace Culinary Banquet">Book Experience</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Punjab Food Map Explorer Section -->
+    <section id="map-explorer" class="section-padding dark-section" style="background: #0f2319; border-top: 1px solid rgba(197, 155, 39, 0.15); border-bottom: 1px solid rgba(197, 155, 39, 0.15);">
+        <div class="container">
+            <span class="script-subtitle text-center">Interactive Culinary Journey</span>
+            <h2 class="section-title text-center" style="color: #ffffff;">Punjab Food Explorer</h2>
+            <p class="text-center" style="max-width: 700px; margin: -3rem auto 4rem auto; color: rgba(253, 251, 247, 0.85); font-size: 1.15rem; font-weight: 300;">Click on any pulsing location pin on the map of Punjab to reveal its localized culinary specialties, legendary dishes, and food history.</p>
+            
+            <div class="map-explorer-grid">
+                <!-- Left: Stylized SVG Map of Punjab -->
+                <div class="map-visual-pane">
+                    <div class="map-container-wrapper">
+                        <!-- Stylized glowing Punjab outline SVG -->
+                        <svg id="punjab-svg-map" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="map-glow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#c59b27" stop-opacity="0.15" />
+                                    <stop offset="100%" stop-color="#12281a" stop-opacity="0" />
+                                </radialGradient>
+                                <linearGradient id="map-border-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#c59b27" />
+                                    <stop offset="50%" stop-color="#2d5a27" />
+                                    <stop offset="100%" stop-color="#c59b27" />
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Background glow aura -->
+                            <rect width="500" height="500" fill="url(#map-glow)" />
+                            
+                            <!-- Stylized Punjab Border Outline -->
+                            <path class="punjab-border" d="M 120 70 
+                                     C 190 60, 240 40, 290 80 
+                                     C 320 100, 360 80, 390 120
+                                     C 420 160, 440 210, 410 260
+                                     C 390 290, 400 340, 370 380
+                                     C 340 420, 320 450, 270 470
+                                     C 220 490, 160 460, 120 440
+                                     C 80 420, 50 370, 70 320
+                                     C 90 270, 60 210, 80 160
+                                     C 95 120, 80 90, 120 70 Z" 
+                                  fill="#12281a" stroke="url(#map-border-gradient)" stroke-width="3" filter="drop-shadow(0 0 10px rgba(197, 155, 39, 0.3))" />
+                            
+                            <!-- Internal grid overlay for high-tech feel -->
+                            <path d="M 100 100 L 400 400 M 150 450 L 350 50 M 50 250 L 450 250 M 250 50 L 250 450" 
+                                  stroke="rgba(253, 251, 247, 0.03)" stroke-width="1" stroke-dasharray="5,5" />
+                                  
+                            <!-- Connections between cities to represent routing paths -->
+                            <path d="M 120 160 L 240 270 M 340 190 L 240 270 M 380 320 L 240 270 M 310 390 L 240 270" 
+                                  stroke="rgba(197, 155, 39, 0.15)" stroke-width="1.5" stroke-dasharray="3,3" />
+
+                            <!-- Pulsing Map Pins -->
+                            <!-- Amritsar Pin -->
+                            <g class="map-pin active" data-location="amritsar" style="cursor: pointer;">
+                                <circle class="pin-pulse" cx="120" cy="160" r="14" />
+                                <circle class="pin-core" cx="120" cy="160" r="6" />
+                                <text x="120" y="140" class="pin-label">Amritsar</text>
+                            </g>
+
+                            <!-- Anandpur Sahib Pin -->
+                            <g class="map-pin" data-location="anandpur" style="cursor: pointer;">
+                                <circle class="pin-pulse" cx="340" cy="190" r="14" />
+                                <circle class="pin-core" cx="340" cy="190" r="6" />
+                                <text x="340" y="170" class="pin-label">Anandpur</text>
+                            </g>
+
+                            <!-- Ludhiana Pin -->
+                            <g class="map-pin" data-location="ludhiana" style="cursor: pointer;">
+                                <circle class="pin-pulse" cx="240" cy="270" r="14" />
+                                <circle class="pin-core" cx="240" cy="270" r="6" />
+                                <text x="240" y="250" class="pin-label">Ludhiana</text>
+                            </g>
+
+                            <!-- Chandigarh Pin -->
+                            <g class="map-pin" data-location="chandigarh" style="cursor: pointer;">
+                                <circle class="pin-pulse" cx="380" cy="320" r="14" />
+                                <circle class="pin-core" cx="380" cy="320" r="6" />
+                                <text x="380" y="300" class="pin-label">Chandigarh</text>
+                            </g>
+
+                            <!-- Patiala Pin -->
+                            <g class="map-pin" data-location="patiala" style="cursor: pointer;">
+                                <circle class="pin-pulse" cx="310" cy="390" r="14" />
+                                <circle class="pin-core" cx="310" cy="390" r="6" />
+                                <text x="310" y="370" class="pin-label">Patiala</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Right: Glassmorphic Explorer Card Details -->
+                <div class="map-details-pane">
+                    <div id="explorer-detail-card" class="explorer-card">
+                        <!-- Default Initialized Content (Amritsar Food Details) -->
+                        <div class="explorer-header">
+                            <span class="explorer-badge">Street Food Capital</span>
+                            <h3 class="explorer-title">Amritsar</h3>
+                        </div>
+                        <div class="explorer-body">
+                            <div class="explorer-thumb-wrapper">
+                                <img src="assets/Food_Page_Images/street_food_stall.jpg" alt="Amritsar Food" class="explorer-thumb">
+                            </div>
+                            <p class="explorer-desc">Amritsar is the spiritual heart of Punjab and the ultimate haven for street food lovers globally. Home of the legendary layered Amritsari Kulcha, spicy chana, mouthwatering tandoori specialties, and rich, saffron sweet milk desserts.</p>
+                            <div class="explorer-highlights">
+                                <h4>Signature Delicacies:</h4>
+                                <ul>
+                                    <li>🌟 Amritsari Stuffed Kulcha & Chole</li>
+                                    <li>🌟 Kesar da Dhaba Dal Makhani</li>
+                                    <li>🌟 Hot Crispy Saffron Jalebi</li>
+                                    <li>🌟 Fresh Churned Cream Lassi</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="explorer-footer">
+                            <span class="explorer-time">✈ Best Savoring Season: Year-round</span>
+                            <a href="#amritsari-kulcha" class="btn btn-gold btn-explore-link">View Attractions</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Culinary Gallery Section -->
+    <section id="travel-gallery" class="section-padding dark-section">
+        <div class="container">
+            <span class="script-subtitle text-center">Visual Feast</span>
+            <h2 class="section-title text-center" style="color: #ffffff;">Culinary Gallery</h2>
+            <p class="text-center" style="max-width: 700px; margin: -3rem auto 4rem auto; color: rgba(253, 251, 247, 0.85); font-size: 1.15rem; font-weight: 300;">Step inside the vibrant, warm, and butter-rich kitchens of Punjab through our curated photographic collection representing authentic dishes and street sights.</p>
+            
+            <div class="carousel-wrapper" style="max-width: 800px; margin: 0 auto; border: 2px solid var(--gold); border-radius: 20px; overflow: hidden; box-shadow: 0 15px 35px rgba(197, 155, 39, 0.2); aspect-ratio: 16/9; position: relative;">
+                <div class="carousel-inner" id="food-gallery-slider">
+                    <img src="assets/Food_Page_Images/food.jpg" alt="Authentic Punjabi Thali" class="carousel-img active" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                    <img src="assets/Food_Page_Images/street_food_stall.jpg" alt="Street Food Stall" class="carousel-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                    <img src="assets/Food_Page_Images/royal_banquet_spread.jpg" alt="Royal Banquet Spread" class="carousel-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                    <img src="assets/Food_Page_Images/food2.jpg" alt="Dhaba Interior" class="carousel-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                    <img src="assets/Food_Page_Images/til_gajak.jpg" alt="Traditional Til Gajak" class="carousel-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                    <img src="assets/Home_Page/Farming_and_Field.png" alt="Punjabi Farmer" class="carousel-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                    <img src="assets/Tourism_Page_Images/Lush Green Field.jpg" alt="Fertile Fields" class="carousel-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                    <img src="assets/History_Page_Images/quila mubarak.jfif" alt="Qila Mubarak Fort" class="carousel-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                    <img src="assets/Culture_Page_Images/Punjab_True_Hospitality.png" alt="Royal Wedding Feast" class="carousel-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                    <img src="assets/History_Page_Images/Sikh_Empire_Maharaja_Ranjit_Singh.jpg" alt="Maharaja Banquet" class="carousel-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-in-out;">
+                </div>
+            </div>
+            <style>
+                #food-gallery-slider .carousel-img.active { opacity: 1 !important; z-index: 2; }
+            </style>
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    let foodImgs = document.querySelectorAll('#food-gallery-slider .carousel-img');
+                    if(foodImgs.length > 0) {
+                        let idx = 0;
+                        setInterval(() => {
+                            foodImgs[idx].classList.remove('active');
+                            idx = (idx + 1) % foodImgs.length;
+                            foodImgs[idx].classList.add('active');
+                        }, 2000);
+                    }
+                });
+            </script>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <h2 class="logo">Royal Punjab</h2>
+            <p>&copy; 2026 Royal Punjab Project. Created with Passion.</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.5;">
+                <a href="admin.html" style="color: inherit; text-decoration: none;">Admin Access</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Premium Lightbox Popup Modal -->
+    <div id="lightbox-modal" class="lightbox-modal">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <div class="lightbox-prev" id="lightbox-prev">&#10094;</div>
+        <div class="lightbox-next" id="lightbox-next">&#10095;</div>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Enlarged View">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- Beautiful Glassmorphic Booking Modal Overlay -->
+    <div id="booking-modal" class="booking-modal-overlay">
+        <div class="booking-modal-card">
+            <button id="close-booking-modal" class="booking-modal-close">×</button>
+            <div class="booking-header">
+                <span class="script-subtitle">Reservation Form</span>
+                <h2>Book Culinary Experience</h2>
+                <p>Register your interest. Our royal travel concierge will contact you within 24 hours to finalize your itinerary.</p>
+            </div>
+            
+            <form id="travel-booking-form" class="booking-form">
+                <div class="form-group">
+                    <label for="booking-name">Full Name</label>
+                    <input type="text" id="booking-name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="booking-email">Email Address</label>
+                    <input type="email" id="booking-email" required placeholder="name@example.com">
+                </div>
+                <div class="form-row">
+                    <div class="form-group col">
+                        <label for="booking-package">Selected Culinary Tour</label>
+                        <select id="booking-package" required>
+                            <option value="Amritsari Street Food Trail">Amritsari Street Food Trail</option>
+                            <option value="Dhaba & Rural Hearth Experience">Dhaba & Rural Hearth Experience</option>
+                            <option value="Royal Palace Culinary Banquet">Royal Palace Culinary Banquet</option>
+                        </select>
+                    </div>
+                    <div class="form-group col">
+                        <label for="booking-date">Date of Experience</label>
+                        <input type="date" id="booking-date" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="booking-message">Special Notes / Dietary Inquiries</label>
+                    <textarea id="booking-message" rows="3" placeholder="Tell us about allergies, food preferences, group size, or custom date queries..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold w-100" style="padding: 1rem; font-size: 1.1rem; border-radius: 8px;">Confirm Booking Reservation</button>
+            </form>
+            
+            <!-- Success Overlay inside Card -->
+            <div id="booking-success-overlay" class="success-overlay">
+                <div class="success-content">
+                    <span class="success-icon">✓</span>
+                    <h3>Reservation Confirmed!</h3>
+                    <p id="booking-success-text">Thank you! Your culinary tour reservation has been submitted successfully.</p>
+                    <button id="close-success-btn" class="btn btn-gold" style="padding: 0.6rem 2rem; border-radius: 5px;">Close Window</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core main.js logic script -->
+    <script src="main.js"></script>
+
+    <!-- Specific Map Pin Data Overrides for Culinary Experience -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const foodLocationData = {
+                amritsar: {
+                    title: "Amritsar",
+                    badge: "Street Food Capital",
+                    desc: "Amritsar is the ultimate haven for street food lovers globally. Home of the legendary crisp stuffed Amritsari Kulcha, spicy dark chana, tandoori charred meats, Kesar da Dhaba's iconic slow-cooked Dal Makhani, and thick tall brass glasses of saffron lassi crowned with malai.",
+                    thumb: "assets/Food_Page_Images/street_food_stall.jpg",
+                    highlights: [
+                        "Amritsari Stuffed Kulcha & Chole",
+                        "Kesar da Dhaba's slow-simmered Dal Makhani",
+                        "Live Sizzling Saffron Jalebis",
+                        "Premium Churned Sweet Lassi"
+                    ],
+                    time: "Year-round food heaven",
+                    link: "#amritsari-kulcha"
+                },
+                anandpur: {
+                    title: "Anandpur Sahib",
+                    badge: "Divine Community Kitchens",
+                    desc: "Sri Anandpur Sahib showcases the beautiful spirit of Sikh community dining (Langar). Here, visitors of all paths sit together in pure equality to eat simple, deeply nourishing Dal, Roti, and Sabzi cooked with love in woodfire pots, alongside the holy Karah Parshad.",
+                    thumb: "assets/Food_Page_Images/Langar_Images/1.jfif",
+                    highlights: [
+                        "Divine Langar Seva Experience",
+                        "Traditional woodfire cooked Dal-Roti",
+                        "Sacred warm ghee-rich Karah Parshad",
+                        "Peaceful hillside village settings"
+                    ],
+                    time: "November to March",
+                    link: "#sarson-saag"
+                },
+                ludhiana: {
+                    title: "Ludhiana",
+                    badge: "Authentic Rural Hearth",
+                    desc: "Ludhiana sits in the fertile heart of agricultural Punjab, offering the absolute best in authentic Dhaba dining. Famous for slow-ground winter Sarson ka Saag, maize flatbreads (Makki di Roti), organic cane juice extracts, and farm-fresh butter.",
+                    thumb: "assets/Food_Page_Images/makki_roti_saag.png",
+                    highlights: [
+                        "Rustic Sarson ka Saag & Makki di Roti",
+                        "Slow-cooked Clay-pot Dal and tandooris",
+                        "Farm-to-table organic vegetable cooking",
+                        "Fresh cane juice & jaggery units"
+                    ],
+                    time: "Winter months (Dec to Feb)",
+                    link: "#sarson-saag"
+                },
+                chandigarh: {
+                    title: "Chandigarh",
+                    badge: "Gourmet & Modern Fusion",
+                    desc: "As Punjab's modern, planned capital, Chandigarh represents the contemporary transition of Punjabi gastronomy. Featuring elite rooftop dining spaces, fusion butter chicken pizzas, artisanal craft lassis, and upscale modern-North Indian restaurants.",
+                    thumb: "assets/Food_Page_Images/food3.jpg",
+                    highlights: [
+                        "Upscale fusion Punjabi restaurants",
+                        "Artisanal multi-flavor craft lassis",
+                        "Modern organic salads & baked items",
+                        "Vibrant Sector food court squares"
+                    ],
+                    time: "September to April",
+                    link: "#butter-chicken"
+                },
+                patiala: {
+                    title: "Patiala",
+                    badge: "Royal Mughlai Banquets",
+                    desc: "Patiala represents the majestic royal flavors of ancient Rajas and Nawabs. Famous for highly luxurious, sweet-spiced cream gravies like Kundan Kalia, Shahi Paneer, royal tandoori grill platters, and the standard Phulkari craft markets.",
+                    thumb: "assets/Food_Page_Images/royal_banquet_spread.jpg",
+                    highlights: [
+                        "Royal Shahi Paneer and rich gravies",
+                        "Curated Palace grill banquet recipes",
+                        "Standard rich Patiala Peg mocktails",
+                        "Phulkari crafts & street sweets"
+                    ],
+                    time: "October to March",
+                    link: "#travel-packages"
+                }
+            };
+
+            const mapPins = document.querySelectorAll('.map-pin');
+            const explorerCard = document.getElementById('explorer-detail-card');
+
+            if (mapPins.length && explorerCard) {
+                mapPins.forEach(pin => {
+                    pin.addEventListener('click', () => {
+                        const locKey = pin.getAttribute('data-location');
+                        const data = foodLocationData[locKey];
+
+                        if (data) {
+                            // Apply custom slide out/in fade
+                            explorerCard.style.opacity = '0';
+                            explorerCard.style.transform = 'translateX(20px)';
+                            explorerCard.style.transition = 'all 0.3s ease';
+
+                            setTimeout(() => {
+                                explorerCard.innerHTML = `
+                                    <div class="explorer-header">
+                                        <span class="explorer-badge">${data.badge}</span>
+                                        <h3 class="explorer-title">${data.title}</h3>
+                                    </div>
+                                    <div class="explorer-body">
+                                        <div class="explorer-thumb-wrapper">
+                                            <img src="${data.thumb}" alt="${data.title}" class="explorer-thumb">
+                                        </div>
+                                        <p class="explorer-desc">${data.desc}</p>
+                                        <div class="explorer-highlights">
+                                            <h4>Signature Specialties:</h4>
+                                            <ul>
+                                                ${data.highlights.map(h => `<li>🌟 ${h}</li>`).join('')}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="explorer-footer">
+                                        <span class="explorer-time">✈ Best Season: ${data.time}</span>
+                                        <a href="${data.link}" class="btn btn-gold btn-explore-link">View Details</a>
+                                    </div>
+                                `;
+                                explorerCard.style.opacity = '1';
+                                explorerCard.style.transform = 'translateX(0)';
+                            }, 300);
+                        }
+                    });
+                });
+            }
+
+            // 1. Hero Background Slideshow Loop (2 seconds interval)
+            const heroSlides = document.querySelectorAll('.hero-bg-slide');
+            if (heroSlides.length > 0) {
+                let currentSlideIndex = 0;
+                setInterval(() => {
+                    heroSlides[currentSlideIndex].classList.remove('active');
+                    currentSlideIndex = (currentSlideIndex + 1) % heroSlides.length;
+                    heroSlides[currentSlideIndex].classList.add('active');
+                }, 2000);
+            }
+
+            // 2. Langar Experience Carousel Loop (2 seconds interval)
+            const langarCarousel = document.getElementById('langar-carousel');
+            if (langarCarousel) {
+                const langarImgs = langarCarousel.querySelectorAll('.carousel-img');
+                if (langarImgs.length > 0) {
+                    let currentLangarIndex = 0;
+                    setInterval(() => {
+                        langarImgs[currentLangarIndex].classList.remove('active');
+                        currentLangarIndex = (currentLangarIndex + 1) % langarImgs.length;
+                        langarImgs[currentLangarIndex].classList.add('active');
+                    }, 2000);
+                }
+            }
+
+            // 3. Punjabi Kitchen Carousel Loop (2 seconds interval)
+            const foodCarousel = document.getElementById('food-carousel');
+            if (foodCarousel) {
+                const foodImgs = foodCarousel.querySelectorAll('.carousel-img');
+                if (foodImgs.length > 0) {
+                    let currentFoodIndex = 0;
+                    setInterval(() => {
+                        foodImgs[currentFoodIndex].classList.remove('active');
+                        currentFoodIndex = (currentFoodIndex + 1) % foodImgs.length;
+                        foodImgs[currentFoodIndex].classList.add('active');
+                    }, 2000);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

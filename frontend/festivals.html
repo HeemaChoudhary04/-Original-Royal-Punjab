@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festivals | Royal Punjab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Playfair+Display:wght@400;700&family=Baloo+Paaji+2:wght@400;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --vaisakhi-color: #ffd700;
+            --lohri-color: #ff4500;
+            --gurpurab-color: #fdf5e6;
+            --hola-color: #1e90ff;
+        }
+        body { font-family: 'Poppins', sans-serif; background-color: #121212; color: #fff; margin: 0; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .punjabi-font { font-family: 'Baloo Paaji 2', cursive; }
+
+        /* Hero Section */
+        .festival-hero {
+            position: relative; height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: url('assets/Festival_Page_Images/Vaisakhi1.png') center/cover no-repeat;
+        }
+        .festival-hero::before { content: ''; position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.6); }
+        .hero-content { position: relative; z-index: 2; }
+        .hero-content h1 { font-size: 5rem; color: #ffd700; margin-bottom: 10px; text-shadow: 0 4px 15px rgba(255,215,0,0.5); }
+        .hero-content p { font-size: 1.5rem; font-style: italic; max-width: 800px; margin: 0 auto; color: #e0e0e0; }
+
+        /* Floating Lanterns */
+        .lanterns { position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; overflow: hidden; }
+        .lantern { position: absolute; width: 30px; height: 40px; background: rgba(255, 165, 0, 0.8); border-radius: 5px 5px 15px 15px; box-shadow: 0 0 20px #ff8c00; animation: floatUp 10s infinite linear; bottom: -50px; }
+        @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-100vh) scale(0.5); opacity: 0; } }
+
+        /* Glassmorphism Cards */
+        .festivals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 50px 10%; }
+        .fest-card { 
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); 
+            border-radius: 15px; padding: 20px; text-align: center; transition: 0.3s; cursor: pointer;
+        }
+        .fest-card:hover { transform: translateY(-10px); background: rgba(255, 255, 255, 0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .fest-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
+        .fest-card h3 { color: #fff; font-size: 1.8rem; margin: 10px 0; }
+        .fest-card p { font-size: 0.95rem; color: #ccc; }
+        .btn-explore { display: inline-block; margin-top: 15px; padding: 10px 20px; background: linear-gradient(45deg, #d4af37, #ffdf00); color: #000; border-radius: 25px; text-decoration: none; font-weight: bold; }
+
+        /* Specific Festival Sections */
+        .fest-section { display: flex; align-items: center; justify-content: space-between; padding: 80px 10%; min-height: 70vh; position: relative; }
+        .fest-section:nth-child(even) { flex-direction: row-reverse; background: rgba(255,255,255,0.02); }
+        .fest-text { width: 45%; }
+        .fest-text h2 { font-size: 3.5rem; margin-bottom: 20px; }
+        .fest-text p { font-size: 1.1rem; line-height: 1.8; color: #ddd; }
+        .fest-image { width: 45%; position: relative; }
+        .fest-image img { width: 100%; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.6); transition: 0.5s; }
+        .fest-image img:hover { transform: scale(1.05); }
+
+        /* Themes */
+        .theme-vaisakhi h2 { color: var(--vaisakhi-color); text-shadow: 0 0 10px rgba(255,215,0,0.4); }
+        .theme-lohri h2 { color: var(--lohri-color); text-shadow: 0 0 10px rgba(255,69,0,0.4); }
+        .theme-gurpurab h2 { color: var(--gurpurab-color); text-shadow: 0 0 15px rgba(255,255,255,0.3); }
+        .theme-hola h2 { color: var(--hola-color); text-shadow: 0 0 10px rgba(30,144,255,0.4); }
+
+        /* Timeline */
+        .timeline { padding: 60px 10%; background: #0a0a0a; }
+        .timeline h2 { text-align: center; font-size: 2.5rem; margin-bottom: 40px; color: #d4af37; }
+        .timeline-container { display: flex; justify-content: space-between; flex-wrap: wrap; }
+        .time-box { text-align: center; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; width: 22%; border: 1px solid rgba(255,215,0,0.2); }
+        .time-box h4 { color: #d4af37; font-size: 1.2rem; }
+        .time-box p { color: #fff; font-weight: bold; }
+
+        /* Quote Section */
+        .quote-section { text-align: center; padding: 80px 10%; background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('assets/Festival_Page_Images/Vaisakhi1.png') center/cover; }
+        .quote-section h2 { font-size: 2.5rem; font-style: italic; color: #ffd700; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    
+    <nav id="navbar" class="scrolled">
+        <div class="logo-container">
+            <a href="index.html" class="logo" style="text-decoration: none;">Royal Punjab</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="culture.html">Culture</a></li>
+            <li><a href="food.html">Food</a></li>
+            <li><a href="tourism.html">Tourism</a></li>
+            <li><a href="festivals.html" class="active">Festivals</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li>
+                <button id="dhol-btn" style="background: linear-gradient(45deg, #ff4500, #ff8c00); border: none; color: #fff; padding: 5px 15px; border-radius: 20px; cursor: pointer; font-family: 'Poppins'; font-weight: bold;">
+                    🥁 Play Dhol
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Audio Element -->
+    <audio id="dhol-audio">
+        <source src="assets/Culture_Page_Images/Music_&_Instruments_Section/dhol.mp3" type="audio/mpeg">
+    </audio>
+
+    <header class="festival-hero">
+        <div class="lanterns">
+            <div class="lantern" style="left: 10%; animation-duration: 12s;"></div>
+            <div class="lantern" style="left: 30%; animation-duration: 9s; animation-delay: 2s;"></div>
+            <div class="lantern" style="left: 50%; animation-duration: 15s; animation-delay: 4s;"></div>
+            <div class="lantern" style="left: 70%; animation-duration: 11s; animation-delay: 1s;"></div>
+            <div class="lantern" style="left: 90%; animation-duration: 14s; animation-delay: 3s;"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="punjabi-font">Royal Festivals of Punjab</h1>
+            <p>“Punjab celebrates every festival with music, dance, traditions, and boundless happiness.”</p>
+        </div>
+    </header>
+
+    <section class="festivals-grid">
+        <div class="fest-card">
+            <img src="assets/Festival_Page_Images/Vaisakhi1.png" alt="Vaisakhi">
+            <h3>Vaisakhi</h3>
+            <p>Harvest festival of Punjab & Birth of Khalsa.</p>
+            <a href="#vaisakhi" class="btn-explore">Explore More</a>
+        </div>
+        <div class="fest-card">
+            <img src="assets/Festival_Page_Images/lohri1.jfif" alt="Lohri">
+            <h3>Lohri</h3>
+            <p>The winter bonfire festival marking longer days.</p>
+            <a href="#lohri" class="btn-explore">Explore More</a>
+        </div>
+        <div class="fest-card">
+            <img src="assets/Festival_Page_Images/Gurpurab1.jfif" alt="Gurpurab">
+            <h3>Gurpurab</h3>
+            <p>Commemorating the lives of the Sikh Gurus.</p>
+            <a href="#gurpurab" class="btn-explore">Explore More</a>
+        </div>
+        <div class="fest-card">
+            <img src="assets/Festival_Page_Images/Hola_MOhallajpg.webp" alt="Hola Mohalla">
+            <h3>Hola Mohalla</h3>
+            <p>The warrior festival of martial arts & bravery.</p>
+            <a href="#hola" class="btn-explore">Explore More</a>
+        </div>
+    </section>
+
+    <section id="vaisakhi" class="fest-section theme-vaisakhi">
+        <div class="fest-text">
+            <h2 class="punjabi-font">Vaisakhi</h2>
+            <p>Vaisakhi, celebrated in April, marks the harvest season of the golden wheat fields of Punjab. It holds profound historical significance as the day Guru Gobind Singh Ji established the Khalsa Panth in 1699. The entire state vibrates to the energetic beats of the Dhol, as men and women perform the traditional Bhangra and Giddha dances in joyous celebration.</p>
+        </div>
+        <div class="fest-image">
+            <img src="assets/Festival_Page_Images/Vaisakhi2.png" alt="Vaisakhi Harvest">
+        </div>
+    </section>
+
+    <section id="lohri" class="fest-section theme-lohri">
+        <div class="fest-text">
+            <h2 class="punjabi-font">Lohri</h2>
+            <p>Celebrated in the cold January nights, Lohri brings people together around a massive, glowing bonfire. Families and neighbors gather to toss sesame seeds, gur (jaggery), rewari, and popcorn into the flames while singing traditional folk songs dedicated to Dulla Bhatti. The vibrant orange and red glows warm the cold winter, bringing unity and festivity.</p>
+        </div>
+        <div class="fest-image">
+            <img src="assets/Festival_Page_Images/Lohri2.jfif" alt="Lohri Bonfire">
+        </div>
+    </section>
+
+    <section id="gurpurab" class="fest-section theme-gurpurab">
+        <div class="fest-text">
+            <h2 class="punjabi-font">Gurpurab</h2>
+            <p>Gurpurab is a serene and profoundly spiritual festival commemorating the birth anniversaries of the Sikh Gurus. Gurdwaras, especially the Golden Temple, are beautifully illuminated with soft golden lights. The day features grand Nagar Kirtans (holy processions), continuous reading of the Guru Granth Sahib, and community kitchens (Langar) feeding thousands with equality and love.</p>
+        </div>
+        <div class="fest-image">
+            <img src="assets/Festival_Page_Images/Gurpurab2.jfif" alt="Gurpurab Lighting">
+        </div>
+    </section>
+
+    <section id="hola" class="fest-section theme-hola">
+        <div class="fest-text">
+            <h2 class="punjabi-font">Hola Mohalla</h2>
+            <p>Established by Guru Gobind Singh Ji, Hola Mohalla is a spectacular showcase of Sikh martial valor held in Anandpur Sahib. Taking place a day after Holi, it features breathtaking displays of Gatka (martial arts), extraordinary horseback riding, and mock battles by the Nihang Sikhs dressed in bold blue and orange attire. It is a festival of bravery, discipline, and community.</p>
+        </div>
+        <div class="fest-image">
+            <img src="assets/Festival_Page_Images/Holla_Mohalla2.webp" alt="Hola Mohalla Warriors">
+        </div>
+    </section>
+
+    <section class="timeline">
+        <h2>Festival Timeline</h2>
+        <div class="timeline-container">
+            <div class="time-box">
+                <h4>January</h4>
+                <p>Lohri</p>
+            </div>
+            <div class="time-box">
+                <h4>March</h4>
+                <p>Hola Mohalla</p>
+            </div>
+            <div class="time-box">
+                <h4>April</h4>
+                <p>Vaisakhi</p>
+            </div>
+            <div class="time-box">
+                <h4>November</h4>
+                <p>Gurpurab & Diwali</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section">
+        <h2>“Punjab doesn’t celebrate festivals quietly — it celebrates with heart, music, and togetherness.”</h2>
+    </section>
+
+    <footer>
+        <div class="container text-center" style="padding: 20px;">
+            <p>&copy; 2026 Royal Punjab Project. Created with Passion.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive Dhol Sound on Click
+        const dholBtn = document.getElementById('dhol-btn');
+        const dholAudio = document.getElementById('dhol-audio');
+        if(dholBtn && dholAudio) {
+            dholBtn.addEventListener('click', () => {
+                if(dholAudio.paused) {
+                    dholAudio.play();
+                    dholBtn.innerText = '⏸️ Stop Dhol';
+                } else {
+                    dholAudio.pause();
+                    dholBtn.innerText = '🥁 Play Dhol';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
